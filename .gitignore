@@ -1,0 +1,54 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Python
+__pycache__/
+*.py[cod]
+*.bak
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Logs and local data
+*.log
+logs/
+# Local vector database storage
+vector_db/storage/
+vector_db/qdrant_storage/
+.qdrant/
+.deepeval/
+
+# Downloaded models and caches
+models/
+.cache/
+**/.cache/
+
+# Uploaded or confidential documents
+documents/
+uploaded_documents/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*~
+.ipynb_checkpoints/
+.pytest_cache/
