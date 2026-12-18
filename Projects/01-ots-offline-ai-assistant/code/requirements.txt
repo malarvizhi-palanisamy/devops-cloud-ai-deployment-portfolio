@@ -1,0 +1,38 @@
+# LangChain
+langchain
+langchain-community
+langchain-huggingface
+# PDF Processing
+pypdf
+
+# Multi-format document processing
+python-docx
+openpyxl
+xlrd
+python-pptx
+#chunnking
+langchain-text-splitters
+
+# Embedding Model
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.13.0+cpu
+sentence-transformers
+
+# Local LLM connection
+ollama
+# Data handling
+numpy
+pandas
+cryptography>=3.1
+fastapi
+uvicorn
+langchain-qdrant
+qdrant-client
+sqlalchemy
+psycopg2-binary
+passlib==1.7.4
+bcrypt==4.0.1
+python-jose
+python-multipart
+# Environment Configuration (if frontend uses .env)
+pydantic-settings

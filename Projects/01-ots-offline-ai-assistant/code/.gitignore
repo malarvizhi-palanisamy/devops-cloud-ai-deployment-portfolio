@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.json
+
+# Python cache
+.pytest_cache/
+.mypy_cache/
+
+# Logs
+logs/
+*.log
+
+# Database and vector storage
+postgres_data/
+qdrant_storage/
+
+*.db
+*.sqlite3
+
+# Uploaded documents
+uploaded_documents/
+
+# Model files
+models/
+*.gguf
+*.bin
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Docker
+.docker/
+
+# VS Code
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local vector database storage
+vector_db/storage/
+vector_db/qdrant_storage/
+
+# Backup and generated files
+*_backup.py
+*backup*.py
+project-structure.txt
+project-structure.txt~
