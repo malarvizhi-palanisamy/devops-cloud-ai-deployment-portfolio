@@ -1,0 +1,62 @@
+
+apiVersion: deploy.cloud.google.com/v1
+kind: DeliveryPipeline
+
+metadata:
+  name: ecommerce-order-pipeline
+
+description: Ecommerce Order API deployment pipeline
+
+serialPipeline:
+  stages:
+    - targetId: dev
+      profiles:
+        - dev
+
+    - targetId: stage
+      profiles:
+        - stage
+
+    - targetId: prod
+      profiles:
+        - prod
+
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+
+metadata:
+  name: dev
+
+description: Development environment
+
+run:
+  location: projects/devops-project1-512907/locations/us-central1
+
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+
+metadata:
+  name: stage
+
+description: Staging environment
+
+requireApproval: true
+
+run:
+  location: projects/devops-project1-512907/locations/us-central1
+
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+
+metadata:
+  name: prod
+
+description: Production environment
+
+requireApproval: true
+
+run:
+  location: projects/devops-project1-512907/locations/us-central1

@@ -1,0 +1,25 @@
+
+apiVersion: skaffold/v4beta7
+kind: Config
+
+metadata:
+  name: ecommerce-order-api
+
+profiles:
+  - name: dev
+    manifests:
+      rawYaml:
+        - deployment/service-dev.yaml
+
+  - name: stage
+    manifests:
+      rawYaml:
+        - deployment/service-stage.yaml
+
+  - name: prod
+    manifests:
+      rawYaml:
+        - deployment/service-prod.yaml
+
+deploy:
+  cloudrun: {}

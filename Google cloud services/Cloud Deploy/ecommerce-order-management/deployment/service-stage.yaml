@@ -1,0 +1,14 @@
+
+apiVersion: serving.knative.dev/v1
+kind: Service
+
+metadata:
+  name: ecommerce-order-api-stage
+
+spec:
+  template:
+    spec:
+      containers:
+        - image: ecommerce-order-api
+          ports:
+            - containerPort: 8000
