@@ -1,24 +1,23 @@
-
 steps:
-  # Step 1: Build Docker image
+  # Build Docker image
   - name: 'gcr.io/cloud-builders/docker'
     args:
       - 'build'
       - '-t'
       - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/ecommerce-order-api:$SHORT_SHA'
-      - '.'
+      - '-f'
+      - 'Google cloud services/Cloud Deploy/ecommerce-order-management/Dockerfile'
+      - 'Google cloud services/Cloud Deploy/ecommerce-order-management'
 
-  # Step 2: Push image to Artifact Registry
+  # Push Docker image
   - name: 'gcr.io/cloud-builders/docker'
     args:
       - 'push'
       - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/ecommerce-order-api:$SHORT_SHA'
 
-# Store the generated image
 images:
   - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/ecommerce-order-api:$SHORT_SHA'
 
-# Substitution variables
 substitutions:
   _REGION: 'us-central1'
   _REPOSITORY: 'ecommerce-repo'
