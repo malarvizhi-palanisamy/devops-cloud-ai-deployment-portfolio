@@ -1,0 +1,84 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: library
+      POSTGRES_USER: library
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD before starting Compose}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  book-service:
+    build: ./services/book-service
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: library
+      DB_USER: library
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD before starting Compose}
+    ports:
+      - "127.0.0.1:${BOOK_PORT:-18001}:8001"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  member-service:
+    build: ./services/member-service
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: library
+      DB_USER: library
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD before starting Compose}
+    ports:
+      - "127.0.0.1:${MEMBER_PORT:-18002}:8002"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  borrow-service:
+    build: ./services/borrow-service
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: library
+      DB_USER: library
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD before starting Compose}
+      BOOK_SERVICE_URL: http://book-service:8001
+      MEMBER_SERVICE_URL: http://member-service:8002
+    ports:
+      - "127.0.0.1:${BORROW_PORT:-18003}:8003"
+    depends_on:
+      db:
+        condition: service_healthy
+      book-service:
+        condition: service_healthy
+      member-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  db-data:
