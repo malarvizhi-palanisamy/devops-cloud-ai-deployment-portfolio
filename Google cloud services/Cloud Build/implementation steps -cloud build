@@ -1,0 +1,65 @@
+Yes! Your understanding is correct. 👍 You have captured the Cloud Build implementation flow nicely.
+
+Let me make a few small corrections to make your notes technically accurate.
+Cloud Build implementation flow
+1. Connect GitHub repository to Cloud Build
+- Open Cloud Build → Repositories.
+- Configure the GitHub connection.
+- Authorize Google Cloud to access the required GitHub repository.
+
+2. Prepare the application in GitHub
+- Add all application source files.
+- Add Dockerfile.
+- Add cloudbuild.yaml containing build and deployment instructions.
+
+3. Create a Cloud Build trigger
+- Select the connected GitHub repository.
+- Select the branch, for example main.
+- Configure the trigger event: push to branch or pull request.
+- Specify the location of cloudbuild.yaml.
+
+4. Configure GCP resources and deployment steps
+- In cloudbuild.yaml, define the build steps.
+- Build the Docker image.
+- Push the image to Artifact Registry.
+- Deploy the image to the existing Compute Engine VM.
+- Configure substitutions and required parameters.
+
+5. Automatic pipeline execution
+- Developer pushes code to GitHub.
+- The configured trigger detects the event.
+- Cloud Build starts executing the steps in cloudbuild.yaml.
+- Build and deployment happen automatically.
+Architecture recap
+GitHub Repository
+
+Application code + Dockerfile + cloudbuild.yaml
+
+Cloud Build Trigger
+
+Push / Pull Request event
+
+Cloud Build
+
+Execute cloudbuild.yaml steps
+
+Artifact Registry
+
+Store Docker image
+
+Compute Engine
+Updated application
+
+
+Three important clarifications
+1. Repository connection: We connect GitHub to Cloud Build. We don't upload or create a duplicate of our GitHub repository inside Cloud Build.
+
+2. Pull request vs push: A push trigger can run when code is pushed to a configured branch. A pull request trigger can run when a PR is created or updated. A PR trigger does not necessarily deploy to production; we should configure separate CI and deployment triggers.
+
+3. IAM permissions: Cloud Build needs permission to push images to Artifact Registry and deploy to Compute Engine. The VM also needs permission to pull the image.
+
+Your final understanding:
+
+Cloud Build Trigger detects the source-code event, and Cloud Build executes the instructions defined in cloudbuild.yaml to build, test and deploy the application.
+
+That's the correct mental model!
