@@ -1,5 +1,17 @@
-.venv/
-__pycache__/
-*.py[cod]
-.env
-.pytest_cache/
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+
+# Terraform variable files (may contain sensitive values)
+*.tfvars
+!terraform.tfvars.example
+# Terraform plan files
+/terraform/tfplan
+*.tfplan
+
+# Temporary Microsoft Office files
+~$*.docx

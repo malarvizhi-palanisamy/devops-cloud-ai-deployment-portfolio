@@ -1,0 +1,30 @@
+
+steps:
+  # Step 1: Build all three microservice images
+  - name: gcr.io/k8s-skaffold/skaffold
+    entrypoint: skaffold
+    args:
+      - build
+      - --interactive=false
+      - --default-repo=us-central1-docker.pkg.dev/$PROJECT_ID/library-management
+      - --tag=$SHORT_SHA
+      - --file-output=/workspace/artifacts.json
+
+  # Step 2: Create Cloud Deploy release
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - deploy
+      - releases
+      - create
+      - rel-$SHORT_SHA
+      - --project=$PROJECT_ID
+      - --region=us-central1
+      - --delivery-pipeline=library-management-pipeline
+      - --build-artifacts=/workspace/artifacts.json
+      - --source=.
+
+serviceAccount: projects/$PROJECT_ID/serviceAccounts/library-cloud-build@$PROJECT_ID.iam.gserviceaccount.com
+
+options:
+  logging: CLOUD_LOGGING_ONLY

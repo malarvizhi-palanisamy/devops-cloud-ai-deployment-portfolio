@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: borrow-service
+  namespace: prod
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: borrow-service
+
+  ports:
+    - port: 8003
+      targetPort: 8003
+      protocol: TCP

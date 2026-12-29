@@ -1,0 +1,39 @@
+
+apiVersion: skaffold/v4beta7
+kind: Config
+
+metadata:
+  name: library-management
+
+build:
+  artifacts:
+    - image: book-service
+      context: .
+      docker:
+        dockerfile: services/book-service/Dockerfile
+
+    - image: member-service
+      context: .
+      docker:
+        dockerfile: services/member-service/Dockerfile
+
+    - image: borrow-service
+      context: .
+      docker:
+        dockerfile: services/borrow-service/Dockerfile
+
+profiles:
+  - name: dev
+    manifests:
+      rawYaml:
+        - k8s/dev/*.yaml
+        - k8s/dev/database/*.yaml
+
+  - name: prod
+    manifests:
+      rawYaml:
+        - k8s/prod/*.yaml
+        - k8s/prod/database/*.yaml
+
+deploy:
+  kubectl: {}
