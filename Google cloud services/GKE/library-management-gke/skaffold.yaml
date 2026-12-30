@@ -8,30 +8,32 @@ metadata:
 build:
   artifacts:
     - image: book-service
-      context: .
+      context: services/book-service
       docker:
-        dockerfile: services/book-service/Dockerfile
+        dockerfile: Dockerfile
 
     - image: member-service
-      context: .
+      context: services/member-service
       docker:
-        dockerfile: services/member-service/Dockerfile
+        dockerfile: Dockerfile
 
     - image: borrow-service
-      context: .
+      context: services/borrow-service
       docker:
-        dockerfile: services/borrow-service/Dockerfile
+        dockerfile: Dockerfile
 
 profiles:
   - name: dev
     manifests:
       rawYaml:
+        - k8s/namespaces/dev.yaml
         - k8s/dev/*.yaml
         - k8s/dev/database/*.yaml
 
   - name: prod
     manifests:
       rawYaml:
+        - k8s/namespaces/prod.yaml
         - k8s/prod/*.yaml
         - k8s/prod/database/*.yaml
 
