@@ -10,7 +10,7 @@ steps:
       - --tag=$SHORT_SHA
       - --file-output=/workspace/artifacts.json
 
-    # Step 2: Create Cloud Deploy release
+  # Step 2: Create Cloud Deploy release
   - name: gcr.io/google.com/cloudsdktool/cloud-sdk
     dir: 'Google cloud services/GKE/library-management-gke'
     entrypoint: bash
@@ -18,17 +18,16 @@ steps:
       - -c
       - |
         SHORT_BUILD_ID="$${BUILD_ID:0:8}"
-        RELEASE_NAME="rel-${SHORT_SHA}-${SHORT_BUILD_ID}"
+        RELEASE_NAME="rel-$SHORT_SHA-$${SHORT_BUILD_ID}"
 
-        echo "Creating Cloud Deploy release: ${RELEASE_NAME}"
+        echo "Creating Cloud Deploy release: $${RELEASE_NAME}"
 
-        gcloud deploy releases create "${RELEASE_NAME}" \
-          --project="${PROJECT_ID}" \
+        gcloud deploy releases create "$${RELEASE_NAME}" \
+          --project=$PROJECT_ID \
           --region=us-central1 \
           --delivery-pipeline=library-management-pipeline \
           --build-artifacts=/workspace/artifacts.json \
           --source=.
-
 serviceAccount: projects/$PROJECT_ID/serviceAccounts/library-cloud-build@$PROJECT_ID.iam.gserviceaccount.com
 
 options:
