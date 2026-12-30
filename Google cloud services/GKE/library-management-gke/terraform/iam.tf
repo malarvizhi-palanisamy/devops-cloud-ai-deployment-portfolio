@@ -154,3 +154,43 @@ resource "google_service_account_iam_member" "github_trigger_act_as" {
   role   = "roles/iam.serviceAccountUser"
   member = "user:sanjana221197@gmail.com"
 }
+
+# Custom role to allow Cloud Build to create
+# the Cloud Deploy artifact bucket
+resource "google_project_iam_custom_role" "cloud_build_bucket_creator" {
+  role_id     = "cloudBuildBucketCreator"
+  title       = "Cloud Build Bucket Creator"
+  description = "Allows Cloud Build to create Cloud Deploy artifact buckets"
+
+  permissions = [
+    "storage.buckets.create",
+    "storage.buckets.list"
+  ]
+
+  stage = "GA"
+}
+
+resource "google_project_iam_member" "cloud_build_bucket_creator" {
+  project = var.project_id
+  role    = google_project_iam_custom_role.cloud_build_bucket_creator.name
+  member  = "serviceAccount:${google_service_account.cloud_build.email}"
+}
+
+# Allow Cloud Build to upload source archives
+# into the Cloud Deploy artifact bucket
+resource "google_storage_bucket_iam_member" "cloud_build_deploy_bucket_writer" {
+  bucket = "a2c09daae6e0476384f0f286d491e0f9_clouddeploy"
+
+  role = "roles/storage.objectCreator"
+
+  member = "serviceAccount:${google_service_account.cloud_build.email}"
+}
+
+# Allow Cloud Build to view Cloud Deploy artifact bucket metadata
+resource "google_storage_bucket_iam_member" "cloud_build_deploy_bucket_viewer" {
+  bucket = "a2c09daae6e0476384f0f286d491e0f9_clouddeploy"
+
+  role   = "roles/storage.bucketViewer"
+  member = "serviceAccount:${google_service_account.cloud_build.email}"
+}
+
