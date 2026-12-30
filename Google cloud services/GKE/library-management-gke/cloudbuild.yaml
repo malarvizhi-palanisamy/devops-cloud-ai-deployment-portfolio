@@ -1,7 +1,7 @@
-
 steps:
   # Step 1: Build all three microservice images
   - name: gcr.io/k8s-skaffold/skaffold
+    dir: 'Google cloud services/GKE/library-management-gke'
     entrypoint: skaffold
     args:
       - build
@@ -12,6 +12,7 @@ steps:
 
   # Step 2: Create Cloud Deploy release
   - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    dir: 'Google cloud services/GKE/library-management-gke'
     entrypoint: gcloud
     args:
       - deploy
