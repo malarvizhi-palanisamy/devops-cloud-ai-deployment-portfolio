@@ -18,7 +18,7 @@ steps:
       - deploy
       - releases
       - create
-      - rel-$SHORT_SHA
+      - rel-$SHORT_SHA-$BUILD_ID
       - --project=$PROJECT_ID
       - --region=us-central1
       - --delivery-pipeline=library-management-pipeline
