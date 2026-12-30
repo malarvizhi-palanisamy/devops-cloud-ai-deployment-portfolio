@@ -17,8 +17,7 @@ steps:
     args:
       - -c
       - |
-        SHORT_BUILD_ID="$${BUILD_ID:0:8}"
-        RELEASE_NAME="rel-$SHORT_SHA-$${SHORT_BUILD_ID}"
+        RELEASE_NAME="rel-$BUILD_ID"
 
         echo "Creating Cloud Deploy release: $${RELEASE_NAME}"
 
